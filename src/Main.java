@@ -45,39 +45,52 @@ public class Main {
 
             var option = read.nextLine();
 
-            switch (option) {
-                case "1":
-                    pairs = "USD/ARS";
-                    break;
-                case "2":
-                    pairs = "ARS/USD";
-                    break;
-                case "3":
-                    pairs = "USD/BRL";
-                    break;
-                case "4":
-                    pairs = "BRL/USD";
-                    break;
-                case "5":
-                    pairs = "USD/COP";
-                    break;
-                case "6":
-                    pairs = "COP/USD";
-                    break;
-                case "7": // exit the loop
-                    running = false;
-                    continue;
-                default:
-                    if (Integer.parseInt(option) > 8) {
-                        System.out.println("Could not find that option.");
-                    }
-                    break;
+            try {
+                switch (option) {
+                    case "1":
+                        pairs = "USD/ARS";
+                        break;
+                    case "2":
+                        pairs = "ARS/USD";
+                        break;
+                    case "3":
+                        pairs = "USD/BRL";
+                        break;
+                    case "4":
+                        pairs = "BRL/USD";
+                        break;
+                    case "5":
+                        pairs = "USD/COP";
+                        break;
+                    case "6":
+                        pairs = "COP/USD";
+                        break;
+                    case "7": // exit the loop
+                        running = false;
+                        continue;
+                    default:
+                        if (Integer.parseInt(option) > 8) {
+                            System.out.println("No se pudo encontrar esa opcion.");
+                        }
+                        continue;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Por favor, ingrese un valor valido.");
+                continue;
             }
 
-            System.out.println("Ingrese el valor que desea convertir: ");
-            int valueToConvert = Integer.parseInt(read.nextLine());
-            System.out.println(valueToConvert + "<--- This is the value to convert");
 
+            System.out.println("Ingrese el valor que desea convertir: ");
+            String input = read.nextLine();
+            int valueToConvert;
+
+            try {
+                valueToConvert = Integer.parseInt(input);
+
+            } catch (NumberFormatException e) {
+                System.out.println("Por favor, ingrese solo numeros enteros validos.");
+                continue;
+            }
 
             String url = "https://v6.exchangerate-api.com/v6/"+API+"/pair/" + pairs;
 
@@ -112,8 +125,6 @@ public class Main {
                 System.out.println("Could not get response from API.");
                 System.out.println(e.getMessage());
             }
-
         }
-
     }
 }

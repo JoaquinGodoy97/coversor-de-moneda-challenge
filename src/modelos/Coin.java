@@ -44,14 +44,14 @@ public class Coin {
         this.conversionRate = conversionRate;
     }
 
-    public void addToHistory(double conversion) {
-        this.conversions.add(new ConversionRecord(conversion, targetCoin, baseCoin));
-
+    public void addToHistory(double originalValue, double conversion) {
+        this.conversions.add(new ConversionRecord(originalValue ,conversion, targetCoin, baseCoin, conversionRate));
     }
 
     public double convertTo(double amountToConvert){
         double amountConverted = amountToConvert * this.conversionRate;
-        this.addToHistory(amountConverted);
+        amountConverted = Math.round(amountConverted * 100.0) / 100.0;
+        this.addToHistory(amountToConvert, amountConverted);
         return amountConverted;
     }
 
